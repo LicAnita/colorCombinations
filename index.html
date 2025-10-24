@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Combinations Dictionary</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎨 Dictionary of Color Combinations</h1>
+      <p>Extrae colores de imágenes y encuentra combinaciones del libro</p>
+    </header>
+
+    <main>
+      <!-- Sección de extracción de color -->
+      <section class="upload-section">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-content">
+            <span class="upload-icon">📁</span>
+            <h3>Sube una imagen</h3>
+            <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
+            <input type="file" id="imageInput" accept="image/*" hidden />
+            <button>Seleccionar Imagen</button>
+          </div>
+        </div>
+
+        <div class="image-preview" id="imagePreview" style="display: none">
+          <canvas id="imageCanvas"></canvas>
+          <div class="color-picker-info">
+            <p>Haz clic en la imagen para seleccionar un color</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de matching de color -->
+      <section
+        class="matching-section"
+        id="matchingSection"
+        style="display: none"
+      >
+        <h2>Color Match</h2>
+        <div class="color-comparison">
+          <div class="color-swatch">
+            <div class="color-box" id="extractedColorBox"></div>
+            <span id="extractedColorInfo">Color extraído</span>
+          </div>
+          <div class="match-arrow">→</div>
+          <div class="color-swatch">
+            <div class="color-box" id="matchedColorBox"></div>
+            <span id="matchedColorInfo">Color del libro</span>
+          </div>
+        </div>
+        <button id="confirmColorBtn" class="confirm-btn">
+          Confirmar Color
+        </button>
+      </section>
+
+      <!-- Sección de paleta personal -->
+      <section class="palette-section">
+        <h2>Tu Paleta de Colores</h2>
+        <div class="personal-palette" id="personalPalette">
+          <div class="empty-palette">
+            <p>Agrega colores para ver combinaciones</p>
+          </div>
+        </div>
+        <div class="add-color-controls">
+          <input type="color" id="manualColorPicker" value="#ff6b6b" />
+          <button id="addManualColorBtn">Agregar Color Manual</button>
+          <button id="resetAppBtn">Resetear App</button>
+        </div>
+      </section>
+
+      <!-- Sección de combinaciones -->
+      <section class="combinations-section">
+        <h2>Combinaciones de 4 Colores</h2>
+        <div class="combinations-grid" id="combinationsGrid">
+          <div class="no-results">
+            <p>Selecciona colores para ver combinaciones</p>
+          </div>
+        </div>
+      </section>
+      <section class="footer">
+        <p>
+          Las combinaciones de color presentadas en este sitio están inspiradas
+          en el libro A Dictionary of Color Combinations de Sanzo Wada. Todos
+          los derechos pertenecen a sus respectivos autores y editores.
+        </p>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
